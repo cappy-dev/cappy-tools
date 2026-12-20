@@ -1,8 +1,13 @@
-# ssh-key-audit
+SSH Key Security Auditor
+========================
 
-Audits authorized keys, SSH client configuration, and SSH daemon settings for common security problems.
+Description
+-----------
+A zero-dependency Python tool that audits SSH configurations for security vulnerabilities.
+Checks authorized_keys files, SSH client config, and SSH daemon config for common security issues.
 
-## Features
+Features
+--------
 - Zero dependencies (uses only Python standard library)
 - Checks for weak key types (ssh-dss, ssh-rsa1, etc)
 - Detects duplicate keys in authorized_keys
@@ -16,6 +21,7 @@ Installation
 1. Clone the repository:
    git clone https://github.com/cappy-dev/cappy-tools.git
    cd cappy-tools/tools/ssh-key-audit
+
 2. Make the script executable:
    chmod +x ssh-key-audit.py
 
@@ -86,6 +92,6 @@ Security notes
 - Review HTML report for detailed findings
 - Never run as root for routine checks unless necessary
 
-## License
-
-AGPL-3.0. See the [root license](../../LICENSE).
+License
+-------
+This copy is covered by the repository AGPL-3.0 license. The standalone ssh-key-audit release before this migration was available under the MIT license; that grant remains in effect for that earlier release. See [the root license](../../LICENSE) for the terms that apply to this copy.
