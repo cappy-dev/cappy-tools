@@ -3,7 +3,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-
 MODULE_PATH = (
     Path(__file__).parents[1]
     / "tools"
@@ -39,6 +38,30 @@ class LoadChecksumsTests(unittest.TestCase):
                 backup_verify.load_checksums(checksum_file),
                 {"backup.tar.gz": checksum},
             )
+
+
+class IsReadableTests(unittest.TestCase):
+    def test_small_readable_file_passes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "tiny.txt"
+            path.write_bytes(b"hi!")
+            ok, detail = backup_verify.is_readable(path)
+            self.assertTrue(ok, detail)
+
+    def test_missing_file_reported(self):
+        ok, detail = backup_verify.is_readable(
+            Path("/tmp/does-not-exist-backup-verify.bin")
+        )
+        self.assertFalse(ok)
+        self.assertIn("does not exist", detail)
+
+    def test_zero_byte_file_reported(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "empty.bin"
+            path.write_bytes(b"")
+            ok, detail = backup_verify.is_readable(path)
+            self.assertFalse(ok)
+            self.assertIn("zero bytes", detail)
 
 
 if __name__ == "__main__":

@@ -131,14 +131,15 @@ def is_readable(filepath):
     if p.stat().st_size == 0:
         return False, "file is zero bytes"
     try:
+        size = p.stat().st_size
         with open(filepath, "rb") as f:
             f.read(16)  # touch first bytes
-        # Seek to end to confirm we can read the tail too
-        with open(filepath, "rb") as f:
-            f.seek(-16, os.SEEK_END)
-            tail = f.read(16)
-            if not tail and p.stat().st_size >= 16:
-                return False, "could not read file tail (truncated?)"
+            if size >= 16:
+                # Seek to end to confirm we can read the tail too.
+                f.seek(-16, os.SEEK_END)
+                tail = f.read(16)
+                if not tail:
+                    return False, "could not read file tail (truncated?)"
     except OSError as exc:
         return False, f"read error: {exc}"
     return True, "ok"
